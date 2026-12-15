@@ -818,3 +818,10 @@ html.js .img-reveal.visible::after {
     clip-path: none !important;
   }
     }
+/* Garante que não sobre bloco de imagem antiga */
+.dinastia-visual,
+.poster-card,
+.selo-visual,
+.selo-glow {
+  display: none !important;
+}
