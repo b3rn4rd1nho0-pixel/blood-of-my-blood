@@ -4,77 +4,200 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Essos Blood — Blood Of My Blood (BOMB)</title>
-  <meta name="description" content="A guerra acabou mas os pecados continuam. Longa vida à Rainha." />
-
-  <!-- Fontes: Cinzel (títulos épicos) + Cormorant (citações elegantes) -->
+  <meta name="description" content="Blood Of My Blood (BOMB) — Uma guerra entre dinastias nas terras de Essos. Fogo e cinzas dominam os céus." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- ===== PRELOADER (tela de carregamento com o logo do dragão) ===== -->
-  <div id="preloader">
-    <img src="assets/IMG_20261214_173208.jpg" alt="Dragão Essos Blood" class="preloader-dragon" />
-    <p class="preloader-text">Carregando a linhagem...</p>
-  </div>
+  <!-- Partículas de brasas ao fundo -->
+  <canvas id="embers" aria-hidden="true"></canvas>
 
-  <!-- ===== HERO ===== -->
-  <header class="hero">
-    <div class="hero-bg"></div>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="#top" class="brand">
+      <span class="brand-main">BOMB</span>
+      <span class="brand-sub">Essos Blood</span>
+    </a>
+    <div class="nav-links">
+      <a href="#lore">Lore</a>
+      <a href="#dinastia">A Dinastia</a>
+      <a href="#enredo">Enredo</a>
+      <a href="#selo">Selo do Dragão</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-bg-glow"></div>
+
     <div class="hero-content">
-      <span class="hero-tag">Blood Of My Blood · BOMB</span>
-      <h1 class="title-3d">ESSOS<br><span class="title-3d-accent">BLOOD</span></h1>
+      <p class="eyebrow">ASOIF COMMUNITY · ESSOS BLOOD</p>
+
+      <!-- Título 3D em camadas (extrusão via ::before + gradiente) -->
+      <h1 class="title-3d" data-text="ESSOS BLOOD">ESSOS BLOOD</h1>
+      <h2 class="subtitle-3d" data-text="BLOOD OF MY BLOOD">BLOOD OF MY BLOOD</h2>
+
       <p class="hero-quote">“Longa vida à Rainha.”</p>
-      <a href="#galeria" class="scroll-cue">
-        <span>Desça</span>
-        <div class="arrow"></div>
-      </a>
+
+      <div class="hero-actions">
+        <a href="#lore" class="btn-gold">Desça à Dinastia</a>
+        <a href="#enredo" class="btn-ghost">Ver o Enredo</a>
+      </div>
+    </div>
+
+    <!-- Arte principal (GIF) com moldura e revelação -->
+    <div class="hero-art img-reveal" data-delay="150">
+      <div class="frame-ornament"></div>
+      <!-- ⚠️ TROQUE PELO ID/RAW SE MUDAR O NOME NO GITHUB -->
+      <img src="IMG_0015_Original.gif" alt="Dragão Essos Blood — Blood Of My Blood" />
+      <span class="art-caption">A WAR BETWEEN DYNASTIES IN THE LANDS OF ESSOS</span>
+    </div>
+
+    <div class="scroll-hint">
+      <span>Desça</span>
+      <div class="scroll-line"></div>
     </div>
   </header>
 
-  <!-- ===== CITAÇÕES ===== -->
-  <section class="quotes">
-    <blockquote class="quote reveal">
-      <p>“A guerra acabou mas os pecados continuam.”</p>
-    </blockquote>
-    <blockquote class="quote reveal">
-      <p>“Estamos lutando contra a morte. Não podemos vencer a morte.”</p>
-    </blockquote>
-    <blockquote class="quote reveal">
-      <p>“A noite se aproxima, e agora minha vigia começa. Ela não terminará até minha morte.”</p>
-    </blockquote>
+  <!-- LORE / FRASES -->
+  <section class="section lore" id="lore">
+    <div class="section-head reveal">
+      <span class="kicker">A Guerra Acabou</span>
+      <h2 class="section-title-3d" data-text="LORE">LORE</h2>
+    </div>
+
+    <div class="quotes-grid">
+      <article class="quote-card reveal" data-delay="80">
+        <div class="quote-mark">✦</div>
+        <p>“A guerra acabou mas os pecados continuam.”</p>
+      </article>
+
+      <article class="quote-card reveal" data-delay="160">
+        <div class="quote-mark">🐉</div>
+        <p>“Estamos lutando contra a morte. Não podemos vencer a morte.”</p>
+      </article>
+
+      <article class="quote-card reveal" data-delay="240">
+        <div class="quote-mark">☾</div>
+        <p>“A noite se aproxima, e agora minha vigia começa. Ela não terminará até minha morte.”</p>
+      </article>
+    </div>
+
+    <div class="ornament-divider reveal">
+      <span>✦</span><i></i><span>ESSOS BLOOD · BOMB</span><i></i><span>✦</span>
+    </div>
   </section>
 
-  <!-- ===== GALERIA (imagens com animação de revelação ao rolar) ===== -->
-  <section class="gallery" id="galeria">
-    <h2 class="section-title reveal">A Dinastia</h2>
+  <!-- A DINASTIA -->
+  <section class="section dinastia" id="dinastia">
+    <div class="dinastia-grid">
+      <div class="dinastia-text reveal">
+        <span class="kicker">Blood Of My Blood</span>
+        <h2 class="section-title-3d" data-text="A DINASTIA">A DINASTIA</h2>
+        <p class="lead">
+          Fogo e cinzas dominam os céus de Essos. Entre tronos disputados, juramentos de sangue e dragões que ainda cruzam as nuvens, a linhagem se ergue acima da morte.
+        </p>
+        <p>
+          <strong>War &amp; Peace</strong> — o equilíbrio frágil entre casas, onde cada aliança é escrita em sangue e cada traição é lembrada pelo fogo.
+        </p>
+        <p>
+          Aqui, a vigia não termina. A noite se aproxima — e a dinastia permanece de pé, com lealdade ao sangue.
+        </p>
+        <div class="mini-tags">
+          <span>🔥 Fogo</span>
+          <span>🩸 Sangue</span>
+          <span>🐉 Dragões</span>
+          <span>♛ Longa vida à Rainha</span>
+        </div>
+      </div>
 
-    <figure class="gallery-item reveal">
-      <img src="assets/IMG_20261214_173346.jpg" alt="War e Peace — Essos Blood" loading="lazy" />
-      <figcaption>War &amp; Peace · Asoif Community</figcaption>
-    </figure>
-
-    <figure class="gallery-item reveal">
-      <img src="assets/IMG_0015_Original.gif" alt="Enredo — Essos Blood" loading="lazy" />
-      <figcaption>Enredo · Essos Blood</figcaption>
-    </figure>
-
-    <figure class="gallery-item reveal">
-      <img src="assets/IMG_20261214_173208.jpg" alt="Selo do Dragão" loading="lazy" />
-      <figcaption>O Selo da Casa</figcaption>
-    </figure>
+      <!-- Poster Enredo (IMG_20261214_173346.jpg) -->
+      <div class="dinastia-visual">
+        <div class="poster-card tilt-card img-reveal" data-delay="100">
+          <!-- ⚠️ TROQUE PELO ID/RAW SE MUDAR O NOME NO GITHUB -->
+          <img src="IMG_20261214_173346.jpg" alt="Enredo — Essos Blood" />
+          <div class="poster-caption">
+            <span class="poster-tag">ENREDO</span>
+            <span class="poster-name">Essos Blood</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <p>Essos Blood — Blood Of My Blood (BOMB)</p>
-    <span class="footer-dragon">🐉</span>
-    <p class="footer-credit">Feito com lealdade ao sangue.</p>
+  <!-- ENREDO / WAR & PEACE -->
+  <section class="section enredo" id="enredo">
+    <div class="section-head reveal">
+      <span class="kicker">War &amp; Peace · Asoif Community</span>
+      <h2 class="section-title-3d" data-text="ENREDO">ENREDO</h2>
+    </div>
+
+    <div class="enredo-grid">
+      <article class="lore-card reveal" data-delay="80">
+        <h3>War &amp; Peace</h3>
+        <p>
+          Uma guerra entre dinastias nas terras de Essos. Onde o fogo e as cinzas dominam os céus, os senhores juram lealdade ao sangue — e à Rainha.
+        </p>
+      </article>
+
+      <article class="lore-card reveal" data-delay="160">
+        <h3>A Vigia</h3>
+        <p>
+          “A noite se aproxima, e agora minha vigia começa. Ela não terminará até minha morte.” A promessa atravessa gerações e marca o destino de cada herdeiro.
+        </p>
+      </article>
+
+      <article class="lore-card reveal" data-delay="240">
+        <h3>Pecados &amp; Cinzas</h3>
+        <p>
+          “A guerra acabou mas os pecados continuam.” O que foi feito em nome do trono ainda ecoa em cada salão, em cada voo de dragão.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SELO DO DRAGÃO -->
+  <section class="section selo" id="selo">
+    <div class="selo-card reveal">
+      <div class="selo-visual img-reveal" data-delay="120">
+        <!-- ⚠️ TROQUE PELO ID/RAW SE MUDAR O NOME NO GITHUB -->
+        <img src="IMG_20261214_173208.jpg" alt="Selo do Dragão — Essos Blood" />
+        <div class="selo-glow"></div>
+      </div>
+
+      <div class="selo-text">
+        <span class="kicker">O Selo da Casa</span>
+        <h2 class="section-title-3d" data-text="SELO DO DRAGÃO">SELO DO DRAGÃO</h2>
+        <p class="selo-quote">“Estamos lutando contra a morte. Não podemos vencer a morte.”</p>
+        <p class="selo-desc">
+          <strong>Essos Blood — Blood Of My Blood (BOMB)</strong><br>
+          <strong>War &amp; Peace · Asoif Community</strong><br>
+          <strong>Enredo · Essos Blood</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final reveal">
+    <div class="cta-inner">
+      <span class="kicker">Blood Of My Blood · BOMB</span>
+      <h2 class="title-3d small" data-text="LONGA VIDA À RAINHA">LONGA VIDA À RAINHA</h2>
+      <p>Essos Blood aguarda a sua linhagem.</p>
+      <a href="#top" class="btn-gold">Voltar ao Topo</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-main">Essos Blood — Blood Of My Blood (BOMB)</p>
+    <p class="footer-sub">Asoif Community · War &amp; Peace · Enredo</p>
+    <p class="footer-small">Feito com lealdade ao sangue. 🐉</p>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="script.js"></script>
 </body>
-</html>
+  </html>
