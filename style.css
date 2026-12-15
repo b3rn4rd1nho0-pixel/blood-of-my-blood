@@ -726,31 +726,55 @@ footer {
   font-size: 0.95rem;
 }
 
-/* ================= ANIMAÇÕES DE SCROLL (REVEAL) ================= */
+/* ================================================================
+   ANIMAÇÕES DE SCROLL (REVEAL) — À PROVA DE FALHA
+   Base = TUDO VISÍVEL. Só esconde quando o JS estiver ativo (html.js)
+   ================================================================ */
+
 .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.img-reveal {
+  position: relative;
+  opacity: 1;
+  clip-path: none;
+  overflow: visible;
+}
+
+.img-reveal img {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* Estado animado (só quando <html class="js">) */
+html.js .reveal {
   opacity: 0;
   transform: translateY(42px);
   filter: blur(8px);
-  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.95s ease;
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.95s ease;
 }
 
-.reveal.visible {
+html.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
 }
 
-/* Revelação de imagem com cortina + zoom + desfoque (o efeito que você pediu) */
-.img-reveal {
-  position: relative;
+/* Revelação em cortina + zoom + desfoque nas imagens */
+html.js .img-reveal {
   overflow: hidden;
   clip-path: inset(0 0 100% 0);
   transition: clip-path 1.15s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.img-reveal img {
+html.js .img-reveal img {
   opacity: 0;
   transform: scale(1.16) translateY(18px);
   filter: blur(14px) brightness(0.45);
@@ -760,18 +784,18 @@ footer {
     filter 1.1s ease;
 }
 
-.img-reveal.visible {
+html.js .img-reveal.visible {
   clip-path: inset(0 0 0 0);
 }
 
-.img-reveal.visible img {
+html.js .img-reveal.visible img {
   opacity: 1;
   transform: scale(1) translateY(0);
   filter: blur(0) brightness(1);
 }
 
 /* Brilho dourado que atravessa a imagem ao revelar */
-.img-reveal::after {
+html.js .img-reveal::after {
   content: '';
   position: absolute;
   top: 0; left: -70%;
@@ -784,7 +808,7 @@ footer {
   z-index: 5;
 }
 
-.img-reveal.visible::after {
+html.js .img-reveal.visible::after {
   animation: shimmerSweep 1.25s ease-out 0.25s forwards;
 }
 
@@ -843,13 +867,12 @@ footer {
 /* Acessibilidade: respeita quem prefere menos animação */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .img-reveal, .img-reveal img,
-  .title-3d, .selo-visual img, .hero-bg-glow {
+
+  html.js .reveal,
+  html.js .img-reveal,
+  html.js .img-reveal img,
+  .title-3d,
+  .selo-visual img,
+  .hero-bg-glow {
     animation: none !important;
-    transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-  }
-}
+    transition: none !imp
